@@ -1,0 +1,23 @@
+packages:
+  - 'applications/*'
+  - 'theia-extensions/*'
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@theia/ffmpeg'
+  - '@vscode/ripgrep'
+  - 'chromedriver'
+  - 'cpu-features'
+  - 'drivelist'
+  - 'electron'
+  - 'electron-chromedriver'
+  - 'electron-winstaller'
+  - 'keytar'
+  - 'msgpackr-extract'
+  - 'native-keymap'
+  - 'node-pty'
+  - 'nx'
+  - 'protobufjs'
+  - 'puppeteer'
+  - 'ssh2'
+  - 'unrs-resolver'
