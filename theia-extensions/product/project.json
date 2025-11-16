@@ -1,0 +1,16 @@
+{
+  "name": "product-ext",
+  "root": "theia-extensions/product",
+  "sourceRoot": "theia-extensions/product",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --filter theia-ide-product-ext run build",
+        "cwd": "."
+      }
+    }
+  }
+}
+

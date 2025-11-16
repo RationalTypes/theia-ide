@@ -53,7 +53,7 @@ Documentation on how to package Theia as a Desktop Product may be found [here](h
 
 ### Repository Structure
 
-- Root level configures mono-repo build with lerna
+- Root level configures a pnpm workspace with Nx for orchestration
 - `applications` groups the different app targets
   - `browser` contains a browser based version of Eclipse Theia IDE that may be packaged as a Docker image
   - `electron` contains the electron app to package, packaging configuration, and E2E tests for the electron target.
@@ -67,16 +67,28 @@ Documentation on how to package Theia as a Desktop Product may be found [here](h
 For development and casual testing of the Eclipse Theia IDE, one can build it in "dev" mode. This permits building the IDE on systems with less resources, like a Raspberry Pi 4B with 4GB of RAM.
 
 ```sh
-# Build "dev" version of the app. Its quicker, uses less resources, 
-# but the front end app is not "minified"
-yarn && yarn build:dev && yarn download:plugins
+# Install dependencies
+pnpm install
+
+# Build "dev" version of the app. It's quicker, uses less resources,
+# but the front end app is not "minified".
+pnpm build:dev
+
+# Download required plugins
+pnpm download:plugins
 ```
 
 Production applications:
 
 ```sh
+# Install dependencies
+pnpm install
+
 # Build production version of the Eclipse Theia IDE app
-yarn && yarn build && yarn download:plugins
+pnpm build
+
+# Download required plugins
+pnpm download:plugins
 ```
 
 ### Package the Applications
@@ -84,9 +96,9 @@ yarn && yarn build && yarn download:plugins
 ATM we only produce packages for the Electron application.
 
 ```sh
-yarn package:applications
+pnpm package:applications
 # or
-yarn electron package
+pnpm nx run electron-app:package
 ```
 
 The packaged application is located in `applications/electron/dist`.
@@ -94,7 +106,7 @@ The packaged application is located in `applications/electron/dist`.
 ### Create a Preview Electron Electron Application (without packaging it)
 
 ```sh
-yarn electron package:preview
+pnpm nx run electron-app:package:preview
 ```
 
 The packaged application is located in `applications/electron/dist`.
@@ -105,8 +117,8 @@ The E2E tests basic UI tests of the actual application.
 This is done based on the preview of the packaged application.
 
 ```sh
-yarn electron package:preview
-yarn electron test
+pnpm nx run electron-app:package:preview
+pnpm --filter theia-ide-electron-app test
 ```
 
 ### Running Browser app
@@ -114,7 +126,7 @@ yarn electron test
 The browser app may be started with
 
 ```sh
-yarn browser start
+pnpm browser
 ```
 
 and connect to <http://localhost:3000/>

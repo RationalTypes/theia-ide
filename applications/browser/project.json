@@ -1,0 +1,30 @@
+{
+  "name": "browser-app",
+  "root": "applications/browser",
+  "sourceRoot": "applications/browser",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --filter theia-ide-browser-app run build",
+        "cwd": "."
+      }
+    },
+    "build:prod": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --filter theia-ide-browser-app run build:prod",
+        "cwd": "."
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --filter theia-ide-browser-app run start",
+        "cwd": "."
+      }
+    }
+  }
+}
+

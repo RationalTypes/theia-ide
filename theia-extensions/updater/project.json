@@ -1,0 +1,16 @@
+{
+  "name": "updater-ext",
+  "root": "theia-extensions/updater",
+  "sourceRoot": "theia-extensions/updater",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --filter theia-ide-updater-ext run build",
+        "cwd": "."
+      }
+    }
+  }
+}
+
